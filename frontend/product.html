@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product – Flora Fusion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-detail-img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+
+        .product-detail-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-display);
+        }
+
+        .detail-badge {
+            display: inline-block;
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .qty-control-large {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .qty-btn-large {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(45, 106, 79, 0.2);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .qty-btn-large:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .qty-display-large {
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .care-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .care-card {
+            text-align: center;
+        }
+
+        .care-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.4rem;
+        }
+
+        .care-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder" data-page="shop"></div>
+
+    <!-- Breadcrumb -->
+    <div style="background:var(--bg-light); padding:0.75rem 0;">
+        <div class="container">
+            <nav style="font-size:0.85rem; color:var(--text-light);">
+                <a href="index.html" style="color:var(--text-light); text-decoration:none;">Home</a>
+                <span class="mx-2">›</span>
+                <a href="shop.html" style="color:var(--text-light); text-decoration:none;">Shop</a>
+                <span class="mx-2">›</span>
+                <span id="breadcrumb-name" style="color:var(--primary);">Loading...</span>
+            </nav>
+        </div>
+    </div>
+
+    <section class="section-padded section-cream">
+        <div class="container">
+            <div id="product-container">
+                <div class="spinner-wrapper">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="section-padded section-light" id="related-section" style="display:none">
+        <div class="container">
+            <h3 class="section-title mb-2">You May Also Like</h3>
+            <p class="section-subtitle">More plants to complete your collection</p>
+            <div id="related-grid" class="row g-4"></div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/navbar.js"></script>
+    <script>
+        let currentProduct = null;
+        let selectedQty = 1;
+
+        function renderProduct(product) {
+            currentProduct = product;
+            document.title = `${product.name} – Flora Fusion`;
+            document.getElementById('breadcrumb-name').textContent = product.name;
+
+            const careData = [
+                { icon: '☀️', label: 'Light', value: 'Bright Indirect' },
+                { icon: '💧', label: 'Water', value: 'Weekly' },
+                { icon: '🌡️', label: 'Temp', value: '18–28°C' },
+                { icon: '💨', label: 'Humidity', value: 'Moderate' }
+            ];
+
+            document.getElementById('product-container').innerHTML = `
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <img src="${getImageUrl(product.image)}" alt="${product.name}" class="product-detail-img"
+        onerror="this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600'">
+    </div>
+    <div class="col-lg-6">
+      <span class="detail-badge">${product.category}</span>
+      ${product.newArrival ? '<span class="detail-badge ms-2" style="background:rgba(230,126,34,0.1);color:#e67e22;">New Arrival</span>' : ''}
+      ${product.bestSeller ? '<span class="detail-badge ms-2" style="background:rgba(231,76,60,0.1);color:#e74c3c;">Best Seller</span>' : ''}
+      <h1 style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; margin-bottom:0.75rem;">${product.name}</h1>
+      
+      <div class="product-detail-price mb-3">${formatPrice(product.price)}</div>
+      <p style="color:var(--text-mid); line-height:1.8; margin-bottom:1.5rem;">${product.description}</p>
+      
+      <!-- Care Guide -->
+      <div class="row g-2 mb-4">
+        ${careData.map(c => `
+          <div class="col-3 care-card">
+            <div class="care-icon mx-auto">${c.icon}</div>
+            <div class="care-label">${c.label}</div>
+            <div class="care-value">${c.value}</div>
+          </div>`).join('')}
+      </div>
+
+      <!-- Stock -->
+      <div class="mb-3">
+        <span style="font-size:0.9rem; font-weight:600; color:${product.stock > 0 ? '#16a34a' : '#dc2626'}">
+          ${product.stock > 0 ? `✓ In Stock (${product.stock} available)` : '✕ Out of Stock'}
+        </span>
+      </div>
+
+      <!-- Quantity + Add to Cart -->
+      ${product.stock > 0 ? `
+      <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+        <div class="qty-control-large">
+          <button class="qty-btn-large" onclick="changeQty(-1)">−</button>
+          <span class="qty-display-large" id="qty-display">1</span>
+          <button class="qty-btn-large" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn-primary-custom" onclick="addProductToCart()" style="flex:1; justify-content:center;">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </button>
+        <a href="cart.html" class="btn-outline-custom" style="justify-content:center;">
+          <i class="fas fa-bolt"></i> Buy Now
+        </a>
+      </div>` : `<button class="btn-primary-custom" disabled style="opacity:0.5; cursor:not-allowed; width:100%; justify-content:center; margin-bottom:1.5rem;">Out of Stock</button>`}
+
+      <!-- Trust Badges -->
+      <div class="d-flex gap-3 flex-wrap" style="padding-top:1rem; border-top:1px solid var(--bg-light);">
+        <span style="font-size:0.8rem; color:var(--text-light); display:flex; align-items:center; gap:0.35rem;">🚚 Free shipping ₹999+</span>
+        <span style="font-size:0.8rem; color:var(--text-light); display:flex; align-items:center; gap:0.35rem;">🔄 Easy returns</span>
+        <span style="font-size:0.8rem; color:var(--text-light); display:flex; align-items:center; gap:0.35rem;">🌿 Healthy guaranteed</span>
+      </div>
+    </div>
+  </div>`;
+        }
+
+        function changeQty(delta) {
+            selectedQty = Math.max(1, Math.min(selectedQty + delta, currentProduct.stock));
+            document.getElementById('qty-display').textContent = selectedQty;
+        }
+
+        function addProductToCart() {
+            if (!currentProduct) return;
+            for (let i = 0; i < selectedQty; i++) addToCart(currentProduct);
+            // Only show toast once
+            // (addToCart already shows a toast each time — override for bulk)
+        }
+
+        async function loadRelated(category, excludeId) {
+            const { data } = await apiRequest(`/products?category=${category}`);
+            if (data.success) {
+                const related = data.products.filter(p => p._id !== excludeId).slice(0, 4);
+                if (related.length > 0) {
+                    document.getElementById('related-section').style.display = 'block';
+                    document.getElementById('related-grid').innerHTML = related.map(p => `
+        <div class="col-lg-3 col-md-6">
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="${getImageUrl(p.image)}" alt="${p.name}" class="product-card-img" onerror="this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400'">
+            </div>
+            <div class="product-card-body">
+              <div class="product-name"><a href="product.html?id=${p._id}" style="text-decoration:none;color:inherit">${p.name}</a></div>
+              <div class="product-price">${formatPrice(p.price)}</div>
+              <button class="add-to-cart-btn" onclick='addToCart(${JSON.stringify(p)})'><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>`).join('');
+                }
+            }
+        }
+
+        async function loadProduct() {
+            const id = new URLSearchParams(window.location.search).get('id');
+            if (!id) { window.location.href = 'shop.html'; return; }
+
+            const { ok, data } = await apiRequest(`/products/${id}`);
+            if (ok && data.success) {
+                renderProduct(data.product);
+                loadRelated(data.product.category, id);
+            } else {
+                document.getElementById('product-container').innerHTML = `
+      <div class="text-center py-5">
+        <i class="fas fa-exclamation-circle fa-3x mb-3" style="color:var(--accent)"></i>
+        <h3>Product not found</h3>
+        <a href="shop.html" class="btn-primary-custom mt-3">Back to Shop</a>
+      </div>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProduct);
+    </script>
+</body>
+
+</html>

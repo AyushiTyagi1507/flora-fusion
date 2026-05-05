@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop – Flora Fusion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar-placeholder" data-page="shop"></div>
+
+    <!-- Hero Premium -->
+    <section class="shop-hero-premium">
+        <div class="container">
+            <div class="hero-rounded-container">
+                <div class="hero-left-content">
+                    <span class="hero-go-green">Go Green.</span>
+                    <h1 class="hero-main-title">The world<br>of plants</h1>
+                    <p class="hero-description-premium">Discover everything you need to know about your plants, treat them
+                        with kindness and they will take care of you.</p>
+                    <span class="hero-top-label">Top 5 of the week</span>
+                </div>
+                <div class="hero-right-cards">
+                    <div class="cards-track">
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_1.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Chlorophytum</h3>
+                            <span class="premium-plant-species">Comosum</span>
+                        </div>
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_2.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Dracaena</h3>
+                            <span class="premium-plant-species">Trifasciata</span>
+                        </div>
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_3.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Crassula</h3>
+                            <span class="premium-plant-species">Ovata</span>
+                        </div>
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_4.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Monstera</h3>
+                            <span class="premium-plant-species">Deliciosa</span>
+                        </div>
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_5.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Ficus</h3>
+                            <span class="premium-plant-species">Lyrata</span>
+                        </div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_1.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Chlorophytum</h3>
+                            <span class="premium-plant-species">Comosum</span>
+                        </div>
+                        <div class="premium-plant-card">
+                            <img src="images/Plant_2.png" alt="Plant" class="premium-plant-img">
+                            <h3 class="premium-plant-name">Dracaena</h3>
+                            <span class="premium-plant-species">Trifasciata</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padded section-cream">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3 col-md-4">
+                    <div class="filter-sidebar">
+                        <div class="filter-title"><i class="fas fa-sliders-h me-2"
+                                style="color:var(--primary)"></i>Filters</div>
+
+                        <!-- Search -->
+                        <div class="filter-group">
+                            <label>Search</label>
+                            <div class="search-bar">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Search plants..."
+                                    oninput="filterProducts()">
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <label class="filter-check">
+                                <input type="radio" name="category" value="all" checked onchange="filterProducts()"> All
+                                Products
+                            </label>
+                            <label class="filter-check">
+                                <input type="radio" name="category" value="plants" onchange="filterProducts()"> 🌿
+                                Plants
+                            </label>
+                            <label class="filter-check">
+                                <input type="radio" name="category" value="pots" onchange="filterProducts()"> 🪴 Pots &
+                                Planters
+                            </label>
+                            <label class="filter-check">
+                                <input type="radio" name="category" value="accessories" onchange="filterProducts()"> ✂️
+                                Accessories
+                            </label>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="filter-group">
+                            <label>Max Price: <strong id="price-display">₹3000</strong></label>
+                            <input type="range" id="price-range" min="0" max="3000" value="3000" step="100"
+                                oninput="document.getElementById('price-display').textContent='₹'+this.value; filterProducts()"
+                                style="width:100%; accent-color:var(--primary);">
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="filter-group">
+                            <label>Tags</label>
+                            <label class="filter-check">
+                                <input type="checkbox" id="filter-featured" onchange="filterProducts()"> ⭐ Featured
+                            </label>
+                            <label class="filter-check">
+                                <input type="checkbox" id="filter-new" onchange="filterProducts()"> 🆕 New Arrivals
+                            </label>
+                            <label class="filter-check">
+                                <input type="checkbox" id="filter-bestseller" onchange="filterProducts()"> 🔥 Best
+                                Sellers
+                            </label>
+                        </div>
+
+                        <button onclick="resetFilters()" class="btn-outline-custom w-100" style="font-size:0.85rem;">
+                            <i class="fas fa-undo"></i> Reset Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9 col-md-8">
+                    <!-- Top Bar -->
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <span id="product-count" class="product-count">Loading products...</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <label style="font-size:0.85rem; color:var(--text-light);">Sort:</label>
+                            <select id="sort-select" class="sort-select" onchange="filterProducts()">
+                                <option value="newest">Newest First</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="row g-4">
+                        <div class="col-12 spinner-wrapper">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+
+</html>
