@@ -228,19 +228,11 @@
                 const related = data.products.filter(p => p._id !== excludeId).slice(0, 4);
                 if (related.length > 0) {
                     document.getElementById('related-section').style.display = 'block';
-                    document.getElementById('related-grid').innerHTML = related.map(p => `
-        <div class="col-lg-3 col-md-6">
-          <div class="product-card">
-            <div class="product-img-wrapper">
-              <img src="${getImageUrl(p.image)}" alt="${p.name}" class="product-card-img" onerror="this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400'">
-            </div>
-            <div class="product-card-body">
-              <div class="product-name"><a href="product.html?id=${p._id}" style="text-decoration:none;color:inherit">${p.name}</a></div>
-              <div class="product-price">${formatPrice(p.price)}</div>
-              <button class="add-to-cart-btn" onclick='addToCart(${JSON.stringify(p)})'><i class="fas fa-cart-plus"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>`).join('');
+                    document.getElementById('related-grid').innerHTML = related.map(p => 
+                        createSharedProductCard(p, { colClass: "col-lg-3 col-md-6" })
+                    ).join('');
+                    initScrollAnimations();
+                    if (typeof updateWishlistIcons === 'function') updateWishlistIcons();
                 }
             }
         }

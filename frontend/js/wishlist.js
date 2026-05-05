@@ -35,54 +35,7 @@ async function loadWishlist() {
 }
 
 function createProductCard(product, isWishlistPage = false) {
-    const badges = [];
-    if (product.newArrival)
-      badges.push('<span class="product-badge badge-new">New</span>');
-    else if (product.bestSeller)
-      badges.push('<span class="product-badge">Best Seller</span>');
-  
-    const inStock = product.stock > 0;
-    
-    // On wishlist page, the heart should be filled by default
-    const heartIcon = isWishlistPage ? 'fas fa-heart' : 'far fa-heart';
-    const heartStyle = isWishlistPage ? 'style="color: #e74c3c;"' : '';
-  
-    return `
-    <div class="col-lg-3 col-md-4 col-sm-6 fade-in-up">
-      <div class="product-card">
-        <div class="product-img-wrapper">
-          ${badges.join("")}
-          <img src="${getImageUrl(product.image)}" alt="${product.name}" class="product-card-img" 
-            onerror="this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400'">
-          <button class="wishlist-btn" ${heartStyle} onclick="handleWishlistToggle(this, '${product._id}', ${isWishlistPage})">
-            <i class="${heartIcon}"></i>
-          </button>
-        </div>
-        <div class="product-card-body">
-          <div class="product-category">${product.category}</div>
-          <div class="product-name">
-            <a href="product.html?id=${product._id}" style="text-decoration:none; color:inherit;">${product.name}</a>
-          </div>
-          <div class="product-price">${formatPrice(product.price)}</div>
-          <button class="add-to-cart-btn" ${!inStock ? 'disabled style="opacity:0.5;cursor:not-allowed"' : ""}
-            onclick='addToCart(${JSON.stringify(product).replace(/'/g, "&#39;")})'>
-            <i class="fas fa-cart-plus"></i> ${inStock ? "Add to Cart" : "Out of Stock"}
-          </button>
-        </div>
-      </div>
-    </div>`;
-}
-
-async function handleWishlistToggle(btn, productId, isWishlistPage) {
-    await toggleWishlist(btn, productId);
-    if (isWishlistPage) {
-        // If we're on the wishlist page and remove an item, reload to reflect changes
-        const icon = btn.querySelector("i");
-        if (icon.classList.contains("far")) {
-            // Item was removed
-            loadWishlist(); 
-        }
-    }
+    return createSharedProductCard(product, { isWishlistPage, colClass: "col-lg-3 col-md-4 col-sm-6" });
 }
 
 document.addEventListener("DOMContentLoaded", loadWishlist);
