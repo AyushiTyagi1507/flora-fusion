@@ -5,63 +5,7 @@
 let allProducts = [];
 
 function createProductCard(product) {
-  const badges = [];
-  if (product.newArrival)
-    badges.push('<span class="product-badge badge-new">New</span>');
-  else if (product.bestSeller)
-    badges.push('<span class="product-badge">Best Seller</span>');
-
-  const inStock = product.stock > 0;
-  const description = product.description || "Beautiful natural plant for your space.";
-  const isLongDescription = description.length > 100;
-  const shortDescription = isLongDescription ? description.substring(0, 95) + "..." : description;
-
-  return `
-  <div class="col-lg-4 col-md-6 fade-in-up">
-    <div class="product-card" id="card-${product._id}">
-      <div class="product-img-wrapper">
-        ${badges.join("")}
-        <img src="${getImageUrl(product.image)}" alt="${product.name}" class="product-card-img"
-          onerror="this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400'">
-        <button class="wishlist-btn" onclick="toggleWishlist(this, '${product._id}')"><i class="far fa-heart"></i></button>
-      </div>
-      <div class="product-card-body">
-        <div class="product-category">${product.category}</div>
-        <div class="product-name">
-          <a href="product.html?id=${product._id}" style="text-decoration:none; color:inherit;">${product.name}</a>
-        </div>
-        
-        <div class="product-description-container">
-          <p class="product-description" data-full-desc="${description.replace(/'/g, "&#39;")}" data-short-desc="${shortDescription.replace(/'/g, "&#39;")}">
-            ${shortDescription}
-          </p>
-          ${isLongDescription ? `<button class="description-toggle-btn" onclick="toggleDescription(this, '${product._id}')">Show More</button>` : ""}
-        </div>
-
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div class="product-price">${formatPrice(product.price)}</div>
-        </div>
-        <button class="add-to-cart-btn" ${!inStock ? 'disabled style="opacity:0.5;cursor:not-allowed"' : ""}
-          onclick='addToCart(${JSON.stringify(product).replace(/'/g, "&#39;")})'>
-          <i class="fas fa-cart-plus"></i> ${inStock ? "Add to Cart" : "Out of Stock"}
-        </button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function toggleDescription(btn, productId) {
-  const card = document.getElementById(`card-${productId}`);
-  const descEl = card.querySelector(".product-description");
-  const isExpanded = descEl.classList.toggle("expanded");
-
-  if (isExpanded) {
-    descEl.textContent = descEl.getAttribute("data-full-desc");
-    btn.textContent = "Show Less";
-  } else {
-    descEl.textContent = descEl.getAttribute("data-short-desc");
-    btn.textContent = "Show More";
-  }
+  return createSharedProductCard(product, { colClass: "col-lg-4 col-md-6" });
 }
 
 function filterProducts() {
